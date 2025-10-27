@@ -1,97 +1,89 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Tugas Sesi 5: React Native Travel App (Bottom Tab Navigation)
 
-# Getting Started
+Aplikasi React Native sederhana yang menampilkan daftar destinasi wisata dengan navigasi tab bawah dan halaman detail. Aplikasi ini dibuat sebagai bagian dari tugas Sesi 5.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Fitur Utama
 
-## Step 1: Start Metro
+* Navigasi Tab Bawah (Home, Explore, Profile).
+* Layar Home menampilkan header, banner, search bar (UI), dan daftar destinasi populer.
+* Komponen `DestinasiCard` yang *reusable* untuk menampilkan detail singkat destinasi.
+* Navigasi dari `DestinasiCard` ke layar `DetailScreen` dengan mengirim parameter.
+* `DetailScreen` menampilkan data destinasi yang diterima melalui parameter navigasi.
+* Data destinasi diambil dari sumber lokal (`src/utils/Data.ts`).
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Cara Menjalankan Aplikasi
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+Pastikan Anda sudah menginstal Node.js, Watchman (untuk macOS), JDK, dan Android Studio (untuk Android SDK & Emulator) sesuai panduan [React Native Environment Setup](https://reactnative.dev/docs/environment-setup).
 
-```sh
-# Using npm
-npm start
+1.  **Clone Repository:**
+    ```bash
+    git clone [https://github.com/muhamadghibran/Tugas-Sesi-6.git](https://github.com/muhamadghibran/Tugas-Sesi-6.git) 
+    cd Tugas-Sesi-6 
+    ```
+    *(Ganti URL di atas dengan URL repository Anda yang benar)*
 
-# OR using Yarn
-yarn start
-```
+2.  **Install Dependencies:**
+    ```bash
+    npm install
+    ```
+    *(Atau `yarn install` jika Anda menggunakan Yarn)*
 
-## Step 2: Build and run your app
+3.  **Jalankan Metro Bundler:**
+    Buka terminal baru di direktori proyek dan jalankan:
+    ```bash
+    npx react-native start --reset-cache
+    ```
+    Biarkan terminal ini tetap berjalan.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+4.  **Jalankan di Android:**
+    * Pastikan emulator Android Anda sedang berjalan atau perangkat fisik terhubung dan terdeteksi (`adb devices`).
+    * Jika menggunakan emulator dan pertama kali, jalankan `adb reverse tcp:8081 tcp:8081`.
+    * Buka terminal **baru** di direktori proyek dan jalankan:
+    ```bash
+    npx react-native run-android
+    ```
 
-### Android
+## Versi React Native
 
-```sh
-# Using npm
-npm run android
+Proyek ini menggunakan React Native versi **0.xx.x** (Ganti dengan versi RN Anda, cek di `package.json`).
 
-# OR using Yarn
-yarn android
-```
+## Struktur Navigasi
 
-### iOS
+Aplikasi ini menggunakan kombinasi **Stack Navigator** dan **Bottom Tab Navigator** dari `@react-navigation`.
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+1.  **`RootStackNavigator`** (`App.tsx`):
+    * `Onboard`: Layar *onboarding* awal.
+    * `Main`: Layar ini berisi `BottomTabNavigator`.
+    * `Detail`: Layar untuk menampilkan detail destinasi.
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+2.  **`BottomTabNavigator`** (`src/navigation/TabNavigator.tsx`, di dalam layar `Main`):
+    * `HomeTab`: Menampilkan layar `HomeScreen`.
+    * `Explore`: Menampilkan layar `ExploreScreen` (Placeholder).
+    * `Profile`: Menampilkan layar `ProfileScreen` (Placeholder).
 
-```sh
-bundle install
-```
+## Tipe Parameter Navigasi (`src/navigation/types.ts`)
 
-Then, and every time you update your native dependencies, run:
+Berikut adalah definisi tipe untuk parameter yang digunakan antar layar:
 
-```sh
-bundle exec pod install
-```
+```typescript
+// Tipe untuk parameter di Bottom Tab
+export type RootTabParamList = {
+  HomeTab: undefined; // Tidak ada parameter
+  Explore: undefined; // Tidak ada parameter
+  Profile: undefined; // Tidak ada parameter
+};
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+// Tipe untuk parameter di Stack Navigator utama
+export type RootStackParamList = {
+  Onboard: undefined; // Tidak ada parameter
+  Main: NavigatorScreenParams<RootTabParamList>; // Menerima parameter internal dari Tab
+  Detail: { // Layar Detail menerima parameter ini
+    id: string;
+    title: string;
+    country: string;
+    imageUrl: string;
+    rating: number;
+    price: string;
+    description?: string; // Opsional
+  };
+};
