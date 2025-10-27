@@ -17,10 +17,9 @@ Pastikan Anda sudah menginstal Node.js, Watchman (untuk macOS), JDK, dan Android
 
 1.  **Clone Repository:**
     ```bash
-    git clone [https://github.com/muhamadghibran/Tugas-Sesi-6.git](https://github.com/muhamadghibran/Tugas-Sesi-6.git) 
+    git clone (https://github.com/muhamadghibran/Tugas_6_PPM.git) 
     cd Tugas-Sesi-6 
     ```
-    *(Ganti URL di atas dengan URL repository Anda yang benar)*
 
 2.  **Install Dependencies:**
     ```bash
